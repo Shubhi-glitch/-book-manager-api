@@ -1,46 +1,35 @@
-# 📚 Book Manager API
+# Book manager API
 
-A simple RESTful API to manage books using Express and MongoDB.
+A REST API to list, add, update and delete books. Express and MongoDB, with a simple page to use it.
 
----
+## API
 
-## 🔧 Tech Stack
+| Method | Path | Does |
+|---|---|---|
+| GET | `/api/books` | List all books |
+| POST | `/api/books` | Add a book |
+| PUT | `/api/books/:id` | Update a book |
+| DELETE | `/api/books/:id` | Delete a book |
 
-- Node.js
-- Express.js
-- MongoDB (via mongoose)
-- Jest (for testing)
-- Supertest
-- MongoDB Memory Server
+A book has a `title`, `author`, `genre` and `publishedYear`.
 
----
+## Run it
 
-## 📦 API Endpoints
-
-| Method | Endpoint       | Description       |
-|--------|----------------|-------------------|
-| GET    | /api/books     | Get all books     |
-| POST   | /api/books     | Add a new book    |
-| PUT    | /api/books/:id | Update a book     |
-| DELETE | /api/books/:id | Delete a book     |
-
-📁 Folder Structure
-book-manager-api/
-│
-├── models/
-│   └── Book.js
-├── tests/
-│   ├── book.unit.test.js
-│   ├── book.integration.test.js
-│   └── book.api.test.js
-├── index.js
-├── package.json
-└── README.md
-
----
-
-## 🧪 How to Run Tests
+Needs Node.js, and MongoDB running locally or `MONGO_URI` set.
 
 ```bash
+git clone https://github.com/Shubhi-glitch/-book-manager-api.git ./book-manager-api
+cd book-manager-api
 npm install
+npm start
+```
+
+The API runs on http://localhost:5000. Open `index.html` to use the page.
+
+## Tests
+
+```bash
 npm test
+```
+
+Unit, database and API tests with Jest. They use a temporary in-memory MongoDB, which is downloaded on the first run.
